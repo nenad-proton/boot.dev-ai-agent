@@ -1,6 +1,7 @@
 import os, argparse 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 def main():
     load_dotenv()
@@ -15,8 +16,10 @@ def main():
         parser.add_argument("user_prompt", type=str, help="User prompt")
         args = parser.parse_args()
 
+        messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
+
         response = client.models.generate_content(
-        model='gemini-2.5-flash', contents=f"{args}"
+        model='gemini-2.5-flash', contents=messages
         )
 
         if response.usage_metadata == None:
