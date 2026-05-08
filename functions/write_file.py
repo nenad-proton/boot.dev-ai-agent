@@ -1,7 +1,7 @@
 import os
 from google.genai import types
 
-schema_get_files_info = types.FunctionDeclaration(
+schema_write_file = types.FunctionDeclaration(
     name="write_file",
     description="Write file",
     parameters=types.Schema(
