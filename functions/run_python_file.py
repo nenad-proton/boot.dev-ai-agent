@@ -1,6 +1,22 @@
 import os
 import subprocess
 
+from google.genai import types
+
+schema_get_files_info = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Run python file",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "directory": types.Schema(
+                type=types.Type.STRING,
+                description="Run python file",
+            ),
+        },
+    ),
+)
+
 def run_python_file(working_directory, file_path, args=None):
     working_dir_abs = os.path.abspath(working_directory)
     target_dir = os.path.normpath(os.path.join(working_dir_abs, file_path))

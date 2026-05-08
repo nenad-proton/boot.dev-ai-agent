@@ -24,19 +24,25 @@ def main():
         response = client.models.generate_content(
         model='gemini-2.5-flash', 
         contents=messages,
-        config=types.GenerateContentConfig(system_instruction=system_prompt)
+        config=types.GenerateContentConfig(system_instruction=system_prompt,
+        tools=[available_functions]),
         )
 
         if response.usage_metadata == None:
             raise RuntimeError("Failed API request")
+        if response.function_calls != None and len(response.function_calls) != 0:
+            for i in response.function_calls:
+                print(f"Calling function: {i.name}({i.args})")
+        
         else:
             if args.verbose == True:
                 print(f"User prompt: {args.user_prompt}")
                 print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
                 print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
-                print(response.text)
+                
             else:
                 print(response.text)
+
 
 if __name__ == "__main__":
     main()
