@@ -3,16 +3,17 @@ from config import MAX_CHARS
 from google.genai import types
 
 schema_get_files_content = types.FunctionDeclaration(
-    name="get_files_content",
+    name="get_file_content",
     description="Get the file content",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "directory": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="Get the file content",
             ),
         },
+        required=["file_path"],
     ),
 )
 
